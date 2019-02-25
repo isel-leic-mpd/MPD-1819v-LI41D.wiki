@@ -1,12 +1,5 @@
 # Wiki da turma LI41D de MPD, 2º Semestre de 2018/2019
 
-## Horário
-
-| Dia da semana | Horas         | Sala       |
-|:-------------:|:-------------:| ---------: |
-| 4ª            | 14h00-17h00   | C.0.01     |
-| 6ª            | 17h00-18h30   | G.2.06/LS2 |
-
 ## Páginas da Unidade Curricular
 
 * [Notícias](Notícias)
@@ -37,3 +30,14 @@ Raoul-Gabriel Urma, Mario Fusco, Alan Mycroft, September 2018  ISBN 978161729356
 10. Modelo de programação assíncrono.
 11. Efeitos essenciais na programação e sua relação entre o modelo síncrono e assíncrono.
 12. Desenho de APIs assíncronas. Futuros, Promessas e Continuações.
+
+## Docente
+
+Luís Falcão
+
+## Horário
+
+| Dia da semana | Horas         | Sala       |
+|:-------------:|:-------------:| ---------: |
+| 4ª            | 14h00-17h00   | C.0.01     |
+| 6ª            | 17h00-18h30   | G.2.07     |
