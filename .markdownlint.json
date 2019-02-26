@@ -1,0 +1,8 @@
+{
+    "no-inline-html": false,
+    "line_length": false,
+    "MD036": false,
+    "MD041": false,
+    "ul-style": { "style": "dash" },
+    "hr-style": { "style": "---" }
+}
