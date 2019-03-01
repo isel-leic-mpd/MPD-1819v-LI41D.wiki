@@ -1,6 +1,6 @@
 - [Aula 01 - Apresentação](#aula-01---apresenta%C3%A7%C3%A3o)
 - [Aula 02 - Desenho de uma aplicação que apresenta informação meteorológica](#aula-02---desenho-de-uma-aplica%C3%A7%C3%A3o-que-apresenta-informa%C3%A7%C3%A3o-meteorol%C3%B3gica)
-- [Aula 03 - PD Decorator, try-with-resources, AutoCloseable](#aula-03---pd-decorator-try-with-resources-autocloseable)
+- [Aula 03 - Testes Unitários. Eliminação de código repetido através da criação de novas abstrações](#aula-03---testes-unit%C3%A1rios-elimina%C3%A7%C3%A3o-de-c%C3%B3digo-repetido-atrav%C3%A9s-da-cria%C3%A7%C3%A3o-de-novas-abstra%C3%A7%C3%B5es)
 
 ---
 
@@ -78,24 +78,37 @@ _22-02-2019 (17:00/18h30 - G.2.07)_
 
 **Recursos**
 
-- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/e4b69b12b1f56d9040494ca4eb17046920edaa07)
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/b205659fdea7b452161cc7c934e80a2b69424a2b)
 - [Weather API](https://www.worldweatheronline.com/developer/api/docs/historical-weather-api.aspx)
 - Princípios [SOLID](https://en.wikipedia.org/wiki/SOLID)
 
 ---
 
-# Aula 03 - PD Decorator, try-with-resources, AutoCloseable
+# Aula 03 - Testes Unitários. Eliminação de código repetido através da criação de novas abstrações
 
 _27-02-2019 (14:00/17h30 - C.0.01)_
 
 **Sumário**
 
-- Cuidados na libertação de recursos nativos -- `close()`
-- _try-with-resources_ e interface `AutoCloseable` `<=>` `IDisposable` no .net
-- Processamento do `InputStream` com: `new BufferedReader(new InputStreamReader(inputStream)))`
+- Apresentação e análise da implementação do métodos `pastWeather` e `search` de `WeatherWebApi` iniciados na aula anterior
+- Desenho de testes unitários
+  - Servem como especificação formal dos requisitos do código
+  - Normalmente levam a um melhor "desenho" do código, uma vez que o código tem que ser testável isoladamente.
+  - Se realizados antes do código podem servir para influenciar o próprio desenho do código a testar
+  - Deve testar o código nas situações de utilização correta e incorreta
+  - As verificações (asserções) devem ser mais específicas ou genéricas, consoante o código/dados a testar está totalmente no controlo de quem o testa ou não
+  - O desenho dos testes deve respeitar os seguintes princípios para cada teste:
+    - São automáticos (não requerem qualquer intervenção humana)
+    - Podem correr isoladamente
+    - É independente de outros testes
+    - É independente da ordem com que os testes correm
 
+- Implementação de testes unitários para a classe `WeatherWebApi` 
+
+- Refactor da classe `WeatherWebApi` criando a interface com a abtração `Request`
+  
 **Recursos**
 
-- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/e4b69b12b1f56d9040494ca4eb17046920edaa07)
-- [Weather API](https://www.worldweatheronline.com/developer/api/docs/historical-weather-api.aspx)
-- Princípios [SOLID](https://en.wikipedia.org/wiki/SOLID)
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/ae85fe3fed540b9e5a5706810161e8ade84737de)
+
+---
