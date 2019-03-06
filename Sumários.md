@@ -1,6 +1,7 @@
 - [Aula 01 - Apresentação](#aula-01---apresenta%C3%A7%C3%A3o)
 - [Aula 02 - Desenho de uma aplicação que apresenta informação meteorológica](#aula-02---desenho-de-uma-aplica%C3%A7%C3%A3o-que-apresenta-informa%C3%A7%C3%A3o-meteorol%C3%B3gica)
 - [Aula 03 - Testes Unitários. Eliminação de código repetido através da criação de novas abstrações](#aula-03---testes-unit%C3%A1rios-elimina%C3%A7%C3%A3o-de-c%C3%B3digo-repetido-atrav%C3%A9s-da-cria%C3%A7%C3%A3o-de-novas-abstra%C3%A7%C3%B5es)
+- [Aula 04 - **try-with-resources**. Injeção de dependências via construtor. PD *Strategy* e *Template Method*](#aula-04---try-with-resources-inje%C3%A7%C3%A3o-de-depend%C3%AAncias-via-construtor-pd-strategy-e-template-method)
 
 ---
 
@@ -112,3 +113,36 @@ _27-02-2019 (14:00/17h30 - C.0.01)_
 - [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/ae85fe3fed540b9e5a5706810161e8ade84737de)
 
 ---
+
+# Aula 04 - **try-with-resources**. Injeção de dependências via construtor. PD *Strategy* e *Template Method*
+
+_01-03-2019 (17:00/18h30 - G.2.07)_
+
+**Sumário**
+
+- Cuidados na libertação de recursos nativos -- `close()`
+- _try-with-resources_ e interface `AutoCloseable` `<=>` `IDisposable` no .net
+
+- Padrão de Desenho **Strategy** -- Cada estratégia concreta fornece uma implementação de `Request`.
+- Interface `Request` como base de `MockRequest` e `HttpRequest`.
+- Colocação em `HttpRequest` a concretização do pedido HTTP.
+- Implementação de um `MockRequest` que simula o pedido HTTP lendo de um ficheiro.
+  
+- **Injeção de Dependência** via construtor.
+- Divisão entre Domínio e código utilitário: `package pt.isel.leic.mpd.v1819.li51n.weatherapi` e `pt.isel.leic.mpd.v1819.li51n.utils`.
+
+- Eliminação de código repetido entre os métodos `getLines()` de `HttpRequest` e `MockRequest`
+- _Refactoring_ com aplicação do padrão de desenho **Template Method**:
+  - Nova classe `BaseRequest` com método `getLines()` -- **método template** com o esqueleto do algoritmo comum a todas as políticas de obtenção de `InputStream`;
+  - Duas especializações que implementam o método abstrato `openStream()` com a parte variável do algoritmo -- **método gancho** -- obtendo o `InputStream` a partir de um `URL` ou de um ficheiro.
+
+---
+
+**Recursos**
+
+- Código da aula
+  - [Commit 1](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/8c1352f3bfb6e65accdd0dca6f6c5b9822c5c155)
+  - [Commit 2](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/8a81777c8c67155c30c75ef77b1775efe78a460d)
+
+- PD [Template method](https://en.wikipedia.org/wiki/Template_method_pattern)
+- PD [Strategy](https://en.wikipedia.org/wiki/Strategy_pattern)
