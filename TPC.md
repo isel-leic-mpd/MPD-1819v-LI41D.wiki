@@ -1,36 +1,6 @@
-## <a name="tpc-01">TPC 01</a> ##
+- [TPC 01](#tpc-01)
 
-* .........
+# TPC 01
 
-## <a name="tpc-02">TPC 02</a> ##
-
-* .........
-
-## <a name="tpc-03">TPC 03</a> ##
-
-* .........
-
-## <a name="tpc-04">TPC 04</a> ##
-
-* .........
-
-## <a name="tpc-05">TPC 05</a> ##
-
-.........
-
-## <a name="tpc-06">TPC 06</a> ##
-
-.........
-
-## <a name="tpc-07">TPC 07</a> ##
-
-.........
-
-
-## <a name="tpc-08">TPC 08</a> ##
-
-.........
-
-## <a name="tpc-09">TPC 09</a> ##
-
-.........
+- Alterar o código necessário para que `Request` e todos os métodos das classes do *package* `pt.isel.leic.mpd.v1819.li51n.queries` que recebem e/ou retornam `List<>` passem a receber ou retornar Iterable<> em substituição.
+- Após essas alterações, verifique que os testes continuam a suceder. Aproveite ainda para criar mais testes para código ainda não coberto pelos testes unitários existentes, nomeadamente para o método `WeatherWebApi.pastWeather`.
