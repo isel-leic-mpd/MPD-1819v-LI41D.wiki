@@ -2,6 +2,7 @@
 - [Aula 02 - Desenho de uma aplicação que apresenta informação meteorológica](#aula-02---desenho-de-uma-aplica%C3%A7%C3%A3o-que-apresenta-informa%C3%A7%C3%A3o-meteorol%C3%B3gica)
 - [Aula 03 - Testes Unitários. Eliminação de código repetido através da criação de novas abstrações](#aula-03---testes-unit%C3%A1rios-elimina%C3%A7%C3%A3o-de-c%C3%B3digo-repetido-atrav%C3%A9s-da-cria%C3%A7%C3%A3o-de-novas-abstra%C3%A7%C3%B5es)
 - [Aula 04 - **try-with-resources**. Injeção de dependências via construtor. PD *Strategy* e *Template Method*](#aula-04---try-with-resources-inje%C3%A7%C3%A3o-de-depend%C3%AAncias-via-construtor-pd-strategy-e-template-method)
+- [Aula 05 - Queries naif; _Behavior Parameterization_](#aula-05---queries-naif-behavior-parameterization)
 
 ---
 
@@ -146,3 +147,47 @@ _01-03-2019 (17:00/18h30 - G.2.07)_
 
 - PD [Template method](https://en.wikipedia.org/wiki/Template_method_pattern)
 - PD [Strategy](https://en.wikipedia.org/wiki/Strategy_pattern)
+
+---
+
+# Aula 05 - Queries naif; _Behavior Parameterization_
+
+_06-03-2019 (14:00/17h30 - C.0.01)_
+
+- _Code Coverage_ - O que é e como é obtido.
+
+- Execução de queries sobre o histórico do tempo em Fevereiro de 2019:
+   1. Filtrar os dias em que esteve a temperatura máxima e mínima acima, abaixo e entre os valores passados como parâmetro:
+      - `getWeatherInfoWithMaxTemperaturesAbove`
+      - `getWeatherInfoWithMaxTemperaturesBetween`
+      - `getWeatherInfoWithMinTemperaturesAbove`
+      - `getWeatherInfoWithMinTemperaturesBetween`
+   2. Abstração sobre o critério de pesquisa através de uma interface -- `Filter<T>`
+- Distinção entre parametrização de **valor** vs **comportamento**
+- Introdução à técnica de **Behavior Parameterization** (Cap 2 -- Modern Java in Action)
+- **Comportamento** parametrizado através de uma função.
+- Um **Tipo Função** = Interface com 1 método (_Interface Funcional_)
+- Introdução às **Expressões Lambda** como representação de **métodos anónimos** (Cap 3 -- Modern Java in Action):
+  - Tal como uma _inner classe anónima_ resulta na criação de uma nova classe com um nome atribuído pelo compilador.
+  - Uma **expressão lambda** resulta na criação de um novo método com um nome atribuído pelo compilador (**método anónimo**)
+- A utilização de **expressões lambda** evidencia a **parametrização de comportamento** onde é visível a passagem explícita de **código por parâmetro**.
+
+- `Queries`  - eliminar a dependência do **Modelo de Domínio** com de métodos utilitários genéricos.
+- Distinção entre **parâmetros formais** vs **parâmetros (argumentos) atuais**
+- Noção de **parâmetro de tipo** e **tipo parametrizado** (genérico)
+- **Métodos Genéricos**: Métodos com parâmetros de tipo
+- **Inferência** dos parâmetros de tipo da Expressão Lambda
+  
+---
+
+**Recursos**
+
+- Código da aula
+  - [Commit 1](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/8c1352f3bfb6e65accdd0dca6f6c5b9822c5c155)
+  - [Commit 2](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/8a81777c8c67155c30c75ef77b1775efe78a460d)
+  - [Commit 3](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/27a52f7f8f5a5e4309022446773b6c9152f417f1)
+  - [Commit 4](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/4737fb2df7cd91105fa659145beca85c503e5783)
+- [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - capítulo 2 e Capítulo 3
+- [TPC 1](TPC#tpc-01)
+
+---
