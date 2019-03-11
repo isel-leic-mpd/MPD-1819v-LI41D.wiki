@@ -3,6 +3,7 @@
 - [Aula 03 - Testes Unitários. Eliminação de código repetido através da criação de novas abstrações](#aula-03---testes-unit%C3%A1rios-elimina%C3%A7%C3%A3o-de-c%C3%B3digo-repetido-atrav%C3%A9s-da-cria%C3%A7%C3%A3o-de-novas-abstra%C3%A7%C3%B5es)
 - [Aula 04 - **try-with-resources**. Injeção de dependências via construtor. PD *Strategy* e *Template Method*](#aula-04---try-with-resources-inje%C3%A7%C3%A3o-de-depend%C3%AAncias-via-construtor-pd-strategy-e-template-method)
 - [Aula 05 - Queries naif; _Behavior Parameterization_](#aula-05---queries-naif-behavior-parameterization)
+- [Aula 06 - *Queries* sobre `Iterable` com implementação *eager*](#aula-06---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-eager)
 
 ---
 
@@ -191,3 +192,37 @@ _06-03-2019 (14:00/17h30 - C.0.01)_
 - [TPC 1](TPC#tpc-01)
 
 ---
+
+# Aula 06 - *Queries* sobre `Iterable` com implementação *eager*
+
+_08-03-2019 (17:00/18h30 - G.2.07)_
+
+- Correção do [TPC1](TPC#tpc-01)
+  
+- Implementação de métodos utilitários **parametrizados**: `filter`, `map`, `skip` e `count`.
+- **Operações Terminais** – produzem resultados que NÃO são sequências. E.g. `count()`.
+- **Operações Intermédias** - produzem novas sequências. E.g. `map()` e `filter()`.
+- Introdução das operações de `Queries` no parsing em `WeatherWebApi`
+
+---
+
+- Noção de **Sequência**
+- Exemplos de tipos sequência: `Iterable`, `IEnumerable` (em .Net), `Sequence` (em Kotlin).
+- Implementação das operações _Lazy_ com `Iterable`.
+- Actualização das assinaturas de `filter()`, `map()`, etc para trabalharem com `Iterable<T>` em vez de `List<T>`
+- Implementação lazy de `map()`: `return () -> new IteratorMap();`
+- Características de uma **Sequência**:
+  1. _Lazy_ – elementos computados _on demand_
+  2. [Deforestation](https://en.wikipedia.org/wiki/Deforestation_(computer_science))
+     – eliminar estruturas auxiliares (e.g. listas) em operações intermédias
+     (e.g. `filter()`, `map()`, `limit()`, etc).
+  3. Podem ser infinitas (e.g. `iterate()`)
+- “_You can see a sequence as a set of values spread out in time. In contrast, a collection is a set of values spread out in space (here, computer memory)._” (cited in _Modern Java in Action_)
+- Comparação entre [Sequencias versus Colecções](docs/collections-versus-sequences.pdf).
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/f7dec09e7e486ef4081ad66ba097b901b9ca79d7)
+- [TPC 2](TPC#tpc-02)
