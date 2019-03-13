@@ -208,16 +208,6 @@ _08-03-2019 (17:00/18h30 - G.2.07)_
 
 - Noção de **Sequência**
 - Exemplos de tipos sequência: `Iterable`, `IEnumerable` (em .Net), `Sequence` (em Kotlin).
-- Implementação das operações _Lazy_ com `Iterable`.
-- Actualização das assinaturas de `filter()`, `map()`, etc para trabalharem com `Iterable<T>` em vez de `List<T>`
-- Implementação lazy de `map()`: `return () -> new IteratorMap();`
-- Características de uma **Sequência**:
-  1. _Lazy_ – elementos computados _on demand_
-  2. [Deforestation](https://en.wikipedia.org/wiki/Deforestation_(computer_science))
-     – eliminar estruturas auxiliares (e.g. listas) em operações intermédias
-     (e.g. `filter()`, `map()`, `limit()`, etc).
-  3. Podem ser infinitas (e.g. `iterate()`)
-- “_You can see a sequence as a set of values spread out in time. In contrast, a collection is a set of values spread out in space (here, computer memory)._” (cited in _Modern Java in Action_)
 - Comparação entre [Sequencias versus Colecções](docs/collections-versus-sequences.pdf).
 
 ---
@@ -226,3 +216,6 @@ _08-03-2019 (17:00/18h30 - G.2.07)_
 
 - [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/f7dec09e7e486ef4081ad66ba097b901b9ca79d7)
 - [TPC 2](TPC#tpc-02)
+
+---
+
