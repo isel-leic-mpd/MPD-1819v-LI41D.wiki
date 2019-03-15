@@ -34,8 +34,7 @@ Queries.of(strings).map(s -> s.length()).filter(i -> i % 2 == 0)
 
 # TPC 03
 
-- Implemente a classe `MapIteraror`, tendo como base a classe `BaseIterator`.
-- Faça refactoring ao código de `BaseIterator` de modo a que o método de gancho `tryAdvance()` retorne um `boolean` indicando se há próximo elemento ou não e mantendo um comportamento semelhante à implementada anteriormente .  
+1. Implemente a classe `MapIteraror`, tendo como base a classe `BaseIterator`.
+2. Faça refactoring ao código de `BaseIterator` de modo a que o método de gancho `tryAdvance()` retorne um `boolean` indicando se há próximo elemento ou não e mantendo um comportamento semelhante à implementada anteriormente .  
 
 ---
-

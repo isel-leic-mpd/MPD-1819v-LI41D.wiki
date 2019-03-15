@@ -4,6 +4,7 @@
 - [Aula 04 - **try-with-resources**. Injeção de dependências via construtor. PD *Strategy* e *Template Method*](#aula-04---try-with-resources-inje%C3%A7%C3%A3o-de-depend%C3%AAncias-via-construtor-pd-strategy-e-template-method)
 - [Aula 05 - Queries naif; _Behavior Parameterization_](#aula-05---queries-naif-behavior-parameterization)
 - [Aula 06 - *Queries* sobre `Iterable` com implementação *eager*](#aula-06---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-eager)
+- [Aula 07 - *Queries* sobre `Iterable` com implementação *lazy*](#aula-07---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-lazy)
 
 ---
 
@@ -219,3 +220,31 @@ _08-03-2019 (17:00/18h30 - G.2.07)_
 
 ---
 
+# Aula 07 - *Queries* sobre `Iterable` com implementação *lazy*
+
+_06-03-2019 (14:00/17h30 - G.2.10)_
+
+- Correção do [TPC 2](TPC#tpc-02)
+
+- `LazyQueries` - implementação _Lazy_.
+- Noção de **Sequência**
+- Exemplos de tipos sequência: `Iterable`, `IEnumerable` (em .Net), `Sequence` (em Kotlin).
+- Implementação das operações _Lazy_ com `Iterable`.
+- Implementação lazy de `map()`, `filter` e `limit` em `LazyQueries`: `return () -> new [Map|Filter|Limit]Iterator();`
+- Características de uma **Sequência**:
+  1. _Lazy_ – elementos computados _on demand_
+  2. [Deforestation](https://en.wikipedia.org/wiki/Deforestation_(computer_science))
+     – eliminar estruturas auxiliares (e.g. listas) em operações intermédias
+     (e.g. `filter()`, `map()`, `limit()`, etc).
+  3. Podem ser infinitas (e.g. `iterate()`)
+- “_You can see a sequence as a set of values spread out in time. In contrast, a collection is a set of values spread out in space (here, computer memory)._” (cited in _Modern Java in Action_)
+
+---
+**Recursos**
+
+- [Código da aula]
+  - [Commit 1](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/cff027338b6ddf46c161dbf59852db8a1d5ef4e6)
+  - [Commit 2](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/1866768cd1d1d565468f498e06d917f48d691119)
+- [TPC 3](TPC#tpc-03)
+
+---
