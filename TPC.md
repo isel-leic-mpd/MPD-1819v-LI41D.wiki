@@ -1,5 +1,6 @@
 - [TPC 01](#tpc-01)
 - [TPC 02](#tpc-02)
+- [TPC 03](#tpc-03)
 
 # TPC 01
 
@@ -31,4 +32,10 @@ Queries.of(strings).map(s -> s.length()).filter(i -> i % 2 == 0)
 
 2. Crie a classe `LazyQueries`, no mesmo *package* que a classe `Queries`, com os mesmos métodos, mas em que todos os métodos não terminais, têm uma implementação *lazy*.
 
+# TPC 03
+
+- Implemente a classe `MapIteraror`, tendo como base a classe `BaseIterator`.
+- Faça refactoring ao código de `BaseIterator` de modo a que o método de gancho `tryAdvance()` retorne um `boolean` indicando se há próximo elemento ou não e mantendo um comportamento semelhante à implementada anteriormente .  
+
+---
 
