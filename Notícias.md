@@ -2,6 +2,7 @@ Todas as notícias da turma LI41D de MPD são publicadas nesta página.
 
 - [Alteração de sala da aula de 4ª feira](#altera%C3%A7%C3%A3o-de-sala-da-aula-de-4%C2%AA-feira)
 - [Trabalho 1](#trabalho-1)
+- [Formação dos grupos e criação dos repositórios no Github](#forma%C3%A7%C3%A3o-dos-grupos-e-cria%C3%A7%C3%A3o-dos-reposit%C3%B3rios-no-github)
 
 ---
 
@@ -18,5 +19,20 @@ Dados os problemas do projetor da sala C.0.01, a aula de 4ª feira foi alterada 
 <small>_15/03/2019_</small>
 
 Já está disponível o [enunciado da parte 1 do trabalho prático](https://github.com/isel-leic-mpd/jingle/).
+
+---
+
+# Formação dos grupos e criação dos repositórios no Github
+
+<small>_20/03/2019_</small>
+
+Para formação dos grupos devem preencher num grupo disponível desta [*worksheet*](https://docs.google.com/spreadsheets/d/1F3kasTUdDI4ZxdyuYta8x50olNK1bLE2IhKMzIykMNA/edit#gid=0):
+
+1. O número de aluno do ISEL de cada um dos elementos do grupo - coluna `Número aluno`
+2. O utilizador no Github de cada elemento do grupo - coluna `User Github`
+3. O utilizador Github onde o repositório do grupo é criado - coluna `User repositório`
+  
+No repositório do aluno definido no ponto 3, criar um repositório privado com o nome **igual** ao presente na coluna `Nome do Repositório a criar`.
+Nesse repositório, atribuir permissões de leitura ao user `lfalcao-isel` e de escrita aos restantes elementos do grupo.
 
 ---
