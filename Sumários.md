@@ -5,6 +5,7 @@
 - [Aula 05 - Queries naif; _Behavior Parameterization_](#aula-05---queries-naif-behavior-parameterization)
 - [Aula 06 - *Queries* sobre `Iterable` com implementação *eager*](#aula-06---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-eager)
 - [Aula 07 - *Queries* sobre `Iterable` com implementação *lazy*](#aula-07---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-lazy)
+- [Aula 08 - Notação Json. Biblioteca Gson](#aula-08---nota%C3%A7%C3%A3o-json-biblioteca-gson)
 
 ---
 
@@ -222,7 +223,7 @@ _08-03-2019 (17:00/18h30 - G.2.07)_
 
 # Aula 07 - *Queries* sobre `Iterable` com implementação *lazy*
 
-_06-03-2019 (14:00/17h30 - G.2.10)_
+_13-03-2019 (14:00/17h00 - G.2.10)_
 
 - Correção do [TPC 2](TPC#tpc-02)
 
@@ -248,3 +249,26 @@ _06-03-2019 (14:00/17h30 - G.2.10)_
 - [TPC 3](TPC#tpc-03)
 
 ---
+
+# Aula 08 - Notação Json. Biblioteca Gson
+
+_15-03-2019 (17:00/18h30 - G.2.07)_
+
+- Correção do TPC3
+- Introdução à notação [**JSON**](http://json.org/)
+- Análise da estrutura da resposta JSON de `api.worldweatheronline.com` para `/search` e `/pastWeather`
+- Implementação das classes DTO de suporte à API Rest de World Weather Online.
+- Implementação de `WeatherRestApi` como implementação da interface `WeatherApi`
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/cff027338b6ddf46c161dbf59852db8a1d5ef4e6)
+- Correção do TPC
+  - [TPC 3-1](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/fbb0623d319c48cd853fbe2641c6d55adf722a90)
+  - [TPC 3-2](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/600b671ea1b82e33d08470643d6ed255a9e9cb9f)
+- [Biblioteca Gson](https://github.com/google/gson/blob/master/UserGuide.md)
+
+---
+
