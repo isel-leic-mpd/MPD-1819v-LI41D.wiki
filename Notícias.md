@@ -3,6 +3,7 @@ Todas as notícias da turma LI41D de MPD são publicadas nesta página.
 - [Alteração de sala da aula de 4ª feira](#altera%C3%A7%C3%A3o-de-sala-da-aula-de-4%C2%AA-feira)
 - [Trabalho 1](#trabalho-1)
 - [Formação dos grupos e criação dos repositórios no Github](#forma%C3%A7%C3%A3o-dos-grupos-e-cria%C3%A7%C3%A3o-dos-reposit%C3%B3rios-no-github)
+- [Alteração do prazo da entrega da 1ª parte do trabalho prático](#altera%C3%A7%C3%A3o-do-prazo-da-entrega-da-1%C2%AA-parte-do-trabalho-pr%C3%A1tico)
 
 ---
 
@@ -36,3 +37,9 @@ No repositório do aluno definido no ponto 3, criar um repositório privado com 
 Nesse repositório, atribuir permissões de leitura ao user `lfalcao-isel` e de escrita aos restantes elementos do grupo.
 
 ---
+
+# Alteração do prazo da entrega da 1ª parte do trabalho prático
+
+<small>_30/03/2019_</small>
+
+A data limite para entrega da 1ª parte do trabalho prático foi alterada para dia 5/04, até às 23h59.
