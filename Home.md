@@ -2,14 +2,14 @@
 
 ## Páginas da Unidade Curricular
 
-* [Notícias](Notícias)
-* [Sumários](Sumários)
-* [Avaliação](Avaliação)
-* [TPC](TPC)
+- [Notícias](Notícias)
+- [Sumários](Sumários)
+- [Avaliação](Avaliação)
+- [TPC](TPC)
 
-* Moodle (o acesso a estas páginas requer autenticação com a conta do ISEL)
-  * [Página da Unidade curricilar de MPD](https://1819.moodle.isel.pt/course/view.php?id=4352)
-  * [Página da turma LI41D](https://1819.moodle.isel.pt/course/view.php?id=4353)
+- Moodle (o acesso a estas páginas requer autenticação com a conta do ISEL)
+  - [Página da Unidade curricular de MPD](https://1819.moodle.isel.pt/course/view.php?id=4352)
+  - [Página da turma LI41D](https://1819.moodle.isel.pt/course/view.php?id=4353)
 
 ## Bibliografia
 

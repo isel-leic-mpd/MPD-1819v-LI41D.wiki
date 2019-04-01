@@ -6,6 +6,7 @@
 - [Aula 06 - *Queries* sobre `Iterable` com implementação *eager*](#aula-06---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-eager)
 - [Aula 07 - *Queries* sobre `Iterable` com implementação *lazy*](#aula-07---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-lazy)
 - [Aula 08 - Notação Json. Biblioteca Gson](#aula-08---nota%C3%A7%C3%A3o-json-biblioteca-gson)
+- [Aula 09 - Domain Model vs DTOs. Suporte do formato Json na aplicação `weather`](#aula-09---domain-model-vs-dtos-suporte-do-formato-json-na-aplica%C3%A7%C3%A3o-weather)
 
 ---
 
@@ -272,3 +273,37 @@ _15-03-2019 (17:00/18h30 - G.2.07)_
 
 ---
 
+# Aula 09 - Domain Model vs DTOs. Suporte do formato Json na aplicação `weather`
+
+_20-03-2019 (14:00/17h00 - G.2.10)_
+
+- Reestruturação da class `WeatherWebApi` de modo a suportar o formato CSV e JSON.
+  - `WeatherWebApi` passa de classe para interface. Todos os métodos públicos da classe passam para a interface.
+  - Clientes da classe `WeatherWebApi` passam apenas a conhecer a interface.
+  - Duas implementações, uma para cada formato suportado
+    - `WeatherWebApiCsv` - Suporta formato CSV
+    - `WeatherWebApiJson` - Suporta formato Json
+  - `BaseWeatherApi` - Código comum às implementações
+    - Classe abstrata
+    - Clientes não usam **nunca** esta classe diretamente
+  
+- **DTOs** definidos por: `WeatherInfo` e `LocationInfo`, etc. Todos os tipos dos packages `pt.isel.leic.mpd.v1819.li41d.weatherapi.dto` e `pt.isel.leic.mpd.v1819.li41d.weatherapi.jsonDto`
+- **DTOs**:
+  - imutáveis e **sem** relações entre entidades.
+  - Instanciados pelo _Data Source_, e.g. `WeatherWebApi`
+  - Conceito de **DTO**
+- **Model**:
+  - Associação entre **Entidades de Domínio**: e.g. `Location` `--->*` `Weather`
+  - **Independente** do _Data Source_, e.g. `WeatherWebApi`
+  - Instanciados por serviços, e.g. `WeatherService`
+- `WeatherService` `------>` `WeatherWebApi` `------>` `Request`
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/6c298bd1f2ecf811133ff2a2046b9af9680623a3)
+- [Data transfer object](https://en.wikipedia.org/wiki/Data_transfer_object)
+- [Domain Model](https://en.wikipedia.org/wiki/Domain_model)
+
+---
