@@ -7,6 +7,7 @@
 - [Aula 07 - *Queries* sobre `Iterable` com implementação *lazy*](#aula-07---queries-sobre-iterable-com-implementa%C3%A7%C3%A3o-lazy)
 - [Aula 08 - Notação Json. Biblioteca Gson](#aula-08---nota%C3%A7%C3%A3o-json-biblioteca-gson)
 - [Aula 09 - Domain Model vs DTOs. Suporte do formato Json na aplicação `weather`](#aula-09---domain-model-vs-dtos-suporte-do-formato-json-na-aplica%C3%A7%C3%A3o-weather)
+- [Aula 10 - Domain Model - tipos e operações](#aula-10---domain-model---tipos-e-opera%C3%A7%C3%B5es)
 
 ---
 
@@ -299,7 +300,6 @@ _20-03-2019 (14:00/17h00 - G.2.10)_
 - `WeatherService` `------>` `WeatherWebApi` `------>` `Request`
 
 ---
-
 **Recursos**
 
 - [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/6c298bd1f2ecf811133ff2a2046b9af9680623a3)
@@ -307,3 +307,17 @@ _20-03-2019 (14:00/17h00 - G.2.10)_
 - [Domain Model](https://en.wikipedia.org/wiki/Domain_model)
 
 ---
+
+# Aula 10 - Domain Model - tipos e operações
+
+_22-03-2019 (17:00/18h30 - G.2.07)_
+
+- Definição do Domain Model para a aplicação `weather`
+  - Operações de domínio: `WeatherService`
+  - Entidades de domínio: `Weather` e `Location`
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/4626dcc8a220f33dae7fca3925e2b869c5805e7a)
