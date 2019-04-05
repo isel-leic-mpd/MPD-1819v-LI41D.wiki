@@ -8,6 +8,7 @@
 - [Aula 08 - Notação Json. Biblioteca Gson](#aula-08---nota%C3%A7%C3%A3o-json-biblioteca-gson)
 - [Aula 09 - Domain Model vs DTOs. Suporte do formato Json na aplicação `weather`](#aula-09---domain-model-vs-dtos-suporte-do-formato-json-na-aplica%C3%A7%C3%A3o-weather)
 - [Aula 10 - Domain Model - tipos e operações](#aula-10---domain-model---tipos-e-opera%C3%A7%C3%B5es)
+- [Aula 11 - Method References](#aula-11---method-references)
 
 ---
 
@@ -321,3 +322,28 @@ _22-03-2019 (17:00/18h30 - G.2.07)_
 **Recursos**
 
 - [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/4626dcc8a220f33dae7fca3925e2b869c5805e7a)
+
+---
+
+# Aula 11 - Method References
+
+_27-03-2019 (14:00/17h00 - G.2.10)_
+
+- Esclarecimento de dúvidas relativas ao 1º trabalho prático.
+
+- Um **Tipo Função** = Interface com 1 método (_Interface Funcional_)
+- **Descritor** de uma Função versus **Assinatura**
+- **Descritor** de uma Função: `Tipos de Parâmetros` `=>` `Tipo de Retorno`
+- Sintaxe de **Method References** e conceito de **target reference**
+- As 3 formas de **target reference** em Java -- exemplos:
+  - métodos estáticos e.g. `Math::random`;
+  - métodos de instância para um objecto existente --e.g. `out::println`
+  - método de instância para objecto, que corresponderá ao **primeiro argumento da lambda** -- e.g. `WeatherInfo::getTempC`
+- Preferência pela utilização de **Method Reference** no lugar de lambda, sempre que a lamba apenas faça o reencaminhamento para um método => **Evita uma indireção adicional**
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/6f38f504c396a29756b3428ddac60156e17a8b00)
+- [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - Secção 3.6
