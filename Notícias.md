@@ -4,6 +4,7 @@ Todas as notícias da turma LI41D de MPD são publicadas nesta página.
 - [Trabalho 1](#trabalho-1)
 - [Formação dos grupos e criação dos repositórios no Github](#forma%C3%A7%C3%A3o-dos-grupos-e-cria%C3%A7%C3%A3o-dos-reposit%C3%B3rios-no-github)
 - [Alteração do prazo da entrega da 1ª parte do trabalho prático](#altera%C3%A7%C3%A3o-do-prazo-da-entrega-da-1%C2%AA-parte-do-trabalho-pr%C3%A1tico)
+- [Clarificação da lógica pretendida no método `StreamUtils.merge`](#clarifica%C3%A7%C3%A3o-da-l%C3%B3gica-pretendida-no-m%C3%A9todo-streamutilsmerge)
 
 ---
 
@@ -43,3 +44,13 @@ Nesse repositório, atribuir permissões de leitura ao user `lfalcao-isel` e de 
 <small>_30/03/2019_</small>
 
 A data limite para entrega da 1ª parte do trabalho prático foi alterada para dia 5/04, até às 23h59.
+
+---
+
+# Clarificação da lógica pretendida no método `StreamUtils.merge`
+
+<small>_18/04/2019_</small>
+
+Foi adicionado ao projeto [jingle](https://github.com/isel-leic-mpd/jingle) a classe `StreamUtilsTest` com um conjunto de testes unitários para método `StreamUtils.merge`, que evidenciam o comportamento esperado e necessário para a realização das alíneas seguintes do trabalho.
+
+Este comportamento é diferente daquele que ontem, **erradamente**, indiquei a alguns grupos na aula prática. Deste modo, tenham em consideração estes testes e a implementação a realizar terá que os fazer suceder.
