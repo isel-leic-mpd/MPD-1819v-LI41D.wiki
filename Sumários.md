@@ -12,6 +12,7 @@
 - [Aula 12 - Aula prática](#aula-12---aula-pr%C3%A1tica)
 - [Aula 13 - Interfaces funcionais definidas no *package* `java.util.function`. Composição de funções](#aula-13---interfaces-funcionais-definidas-no-package-javautilfunction-composi%C3%A7%C3%A3o-de-fun%C3%A7%C3%B5es)
 - [Aula 14 - Streams Java 8 (introdução)](#aula-14---streams-java-8-introdu%C3%A7%C3%A3o)
+- [Aula 15 - Streams Java 8 - `Spliterator`](#aula-15---streams-java-8---spliterator)
 
 ---
 
@@ -444,3 +445,70 @@ Integer maxTemp = data
 - [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - Capítulo 4
 
 ---
+
+# Aula 15 - Streams Java 8 - `Spliterator`
+
+_10-04-2019 (14:00/17h00 - G.2.10)_
+
+- Formas de iterar sobre `Stream`: 
+    - **Iterador Externo** – Obtém (**ASK**) os elementos do iterador: `iter = data.iterator(); T item = iter.next(); item.…` 
+    - **Iterador Interno** – Diz (**TELL**) ao iterador o que fazer: `iter = data.spliterator(); iter.tryAdvance(item -> … )` 
+- **Operações Terminais** – produzem resultados que NÃO são Streams. E.g. void, `List`, Array, etc.
+- **Operações Intermédias** - produzem novos Streams.
+- !!!! **Streams NÃO podem ser iterados mais que 1 vez**!!!! => Exceção: `stream has already been operated upon or closed”`
+- "_you can see a stream as a set of values spread out
+in time. In contrast, a collection is a set of values spread out in space (here, computer memory)_"
+- Opções para iterar um `Stream` mais que 1x:
+  - `Supplier<Stream<...>>` -- mas pode implicações em IO.
+  - Guardar o resultado do `Stream` em memória e.g. `arr = str.toArray(...)` e posteriormente usar `Stream.of(arr)`.
+
+- Como implementar uma operação sobre `Stream` que retorna um novo `Stream`?
+   1. Implementar um iterador `=>` preferencialmente `Spliterator`
+   2. Criar um stream a partir do iterador anterior com
+      `StreamSupport.stream(…)`;
+- Vantagens de `Spliterator`: 
+   1. “_lower per-element access costs_”, Bryan Goetz
+   2. `Stream` trabalha intrinsecamente com `Spliterator`, logo se usar
+      `Iterator` implica ser convertido.
+- **Exercício**: implementação de uma operação `collapse()` que junta elementos adjacentes iguais:
+  - `static <T> Stream<T> collapse(Stream<T> src)`
+- **versão 1** - Implementação de um iterador auxiliar `IteratorCollapse`.
+- **versão 2** - Implementação de um iterador auxiliar `SpliteratorCollapse`.
+- Overheads da conversão de `Iterator` em `Stream` (**versão 1**): 
+
+```java
+Iterable<T> srcIter = () -> src.iterator();
+Iterable<T> res = () -> new IteratorCollapse(srcIter); // Overhead 1: () -> ...
+return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.spliterator()
+```
+
+- `AbstractSpliterator` -- base para iteradores sem capacidade de processamento paralelo.
+- Implementação de um `SpliteratorCollapse` `<=>` `CollapseIterator`:
+  - ++ conciso
+  - um único método ` boolean tryAdvance(Consumer< T> action)`
+  - **sem** _overhead_ de conversão de `Iterator` `--->` `Spliterator`: `stream(new CollapseSpliterator<>(src.spliterator()), false)`
+
+- Método `Stream.reduce()`
+  - Redução imutável de uma Stream
+  - Implementar em `Sequence` `reduce(T seed, BinaryOperator<T> acc)`
+  - Implementar em `Sequence` `reduce(U seed, BiFunction<U, T, U> acc)`
+  - Testar o `reduce()` para fazer `max` e um `sum`
+  - Análise de um caso de um `reduce()` com estado mutável patilhado.
+  - Realização de um `toList` através de um `reduce`:
+    - através de `reduce(U, BiFunction<U, T, U>, BinaryOperator<U>)`
+    - papel do `combiner`
+    - `parallel().reduce(new LinkedList<Integer>(), (lst, curr) -> {...});`
+  - **resultados inconsistentes** !!!!
+
+---
+
+**Recursos**
+
+- Código da aula
+  - [Commit 1](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/4eb870915d8a66bb23219799e88d9f0837e44ee5)
+  - [Commit 2](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/e9143c8a4930234a1734bda73961feee87e408c9)
+- [Interface Stream](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html)
+- [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - Capítulo 4
+
+---
+
