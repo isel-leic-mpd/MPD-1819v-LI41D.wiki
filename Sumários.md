@@ -10,6 +10,7 @@
 - [Aula 10 - Domain Model - tipos e operações](#aula-10---domain-model---tipos-e-opera%C3%A7%C3%B5es)
 - [Aula 11 - Method References](#aula-11---method-references)
 - [Aula 12 - Aula prática](#aula-12---aula-pr%C3%A1tica)
+- [Aula 13 - Interfaces funcionais definidas no *package* `java.util.function`. Composição de funções](#aula-13---interfaces-funcionais-definidas-no-package-javautilfunction-composi%C3%A7%C3%A3o-de-fun%C3%A7%C3%B5es)
 
 ---
 
@@ -356,3 +357,55 @@ _27-03-2019 (14:00/17h00 - G.2.10)_
 _29-03-2019 (17:00/18h30 - G.2.07)_
 
 Aula prática de apoio à realização do 1º trabalho prático.
+
+---
+
+# Aula 13 - Interfaces funcionais definidas no *package* `java.util.function`. Composição de funções
+
+_03-04-2019 (14:00/17h00 - G.2.10)_
+
+- Papel da Anotação `@FunctionalInterface`
+- Análise de funções do *package* `java.util.function` e respetivos **descritores de
+  funções**: `Predicate<T>`, `Function<T,R>`,  `Supplier<T>` e `Consumer<T>`.
+
+- Conceito de [_Higher-order function_](https://en.wikipedia.org/wiki/Higher-order_function)
+- Métodos `default` e interfaces -- **Capítulo 13**
+- Exemplos de métodos default na API de `Function`: `compose()` e `andThen()`
+- Análise dos parâmetros genéricos de `Function.andThen()`
+- Exemplo de utilização do `andThen()`: 
+
+```java
+Request r = new HttpRequest();
+Function<String, String> counter = path -> { count[0]++; return path; };
+Function<String, Iterable<String>> req = counter.andThen(r::getLines);
+```
+
+- Análise da utilização equivalente com `compose()`
+- Implementação da função utilitária `max(Iterable<T> src, Comparator<T> cmp)`
+- Análise da função de ordem superior `Comparator.Comparing(Function<T, Comparable<R>> prop)`
+- Implementação de uma função utilitária `comparing`: `<T, R extends Comparable<R>> Comparator<T> comparing(Function<T, R> getter)`
+- Análise da função de ordem superior `Comparator.andThen(Function<T, Comparable<U>> getter2)`
+- Encadeamento de chamadas  sucessivas com `andThen()`
+
+- **Versão 2**: Implementação de `Comparator<T, U> andThen(Function<T, U> getter2)`
+- Evidenciar a aplicação do padrão de desenho _Decorator_ na implementação do `andThen`
+- Simplificação do padrão de desenho _Decorator_ com recurso a métodos `default`
+- **Versão 3**: Implementação de `Cmposable<T, U> andThen(Function<T, U> getter2)`
+- Evidenciar o efeito numa [API
+  Fluente](https://en.wikipedia.org/wiki/Fluent_interface) como por exemplo:
+
+```java
+Composable<WeatherInfo> cmp = comparing(WeatherInfo::getDesc)
+                                .andThen(WeatherInfo::getTempC)
+                                .andThen(WeatherInfo::getPrecipMM)
+                                .andThen(WeatherInfo::getDate);
+```
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/e8a2bec122601246a1d21900d02cafd088fa2980)
+- [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - Secção 3.6
+
+---
