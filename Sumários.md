@@ -11,6 +11,7 @@
 - [Aula 11 - Method References](#aula-11---method-references)
 - [Aula 12 - Aula prática](#aula-12---aula-pr%C3%A1tica)
 - [Aula 13 - Interfaces funcionais definidas no *package* `java.util.function`. Composição de funções](#aula-13---interfaces-funcionais-definidas-no-package-javautilfunction-composi%C3%A7%C3%A3o-de-fun%C3%A7%C3%B5es)
+- [Aula 14 - Streams Java 8 (introdução)](#aula-14---streams-java-8-introdu%C3%A7%C3%A3o)
 
 ---
 
@@ -407,5 +408,39 @@ Composable<WeatherInfo> cmp = comparing(WeatherInfo::getDesc)
 
 - [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/e8a2bec122601246a1d21900d02cafd088fa2980)
 - [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - Secção 3.6
+
+---
+
+# Aula 14 - Streams Java 8 (introdução)
+
+_05-04-2019 (17:00/18h30 - G.2.07)_
+
+- Substituição de `LazyQueries` e `Iterable` no package `weather` por `java.util.stream`.
+- **Streams API do Java 8** NÃO é só a disponibilização de um conjunto de
+  funções (e.g. `map`, `filter`, `limit`, etc) utilitárias mas também:
+   1. Linguagem fluente => Maior expressividade
+   2. Processamento on demand/lazy (`<=>` `Queries` com `Iterable`)
+   3. Internal vs. external iteration (`spliterator()` vs `iterator`)
+   4. ~Capacidade de Processamento paralelo~ (**!!!! Cuidado !!!!**).
+- Exemplo API fluente:
+
+```java
+Integer maxTemp = data
+    .filter(s -> !s.startsWith("#")) // Filter comments
+    .skip(1)                         // Skip line: Not Available
+    .filter(isEvenLine)              // Filter even lines
+    .map(WeatherInfoDto::valueOf)
+    .map(WeatherInfoDto::getTempC)
+    .max(Integer::compare)
+    .get();
+```
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/90b127fdd830306a318a0b8f46d4fb5f405f7ddb)
+- [Interface Stream](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html)
+- [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - Capítulo 4
 
 ---
