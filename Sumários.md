@@ -14,6 +14,7 @@
 - [Aula 14 - Streams Java 8 (introdução)](#aula-14---streams-java-8-introdu%C3%A7%C3%A3o)
 - [Aula 15 - Streams Java 8 - `Spliterator`](#aula-15---streams-java-8---spliterator)
 - [Aula 16 - Aula prática](#aula-16---aula-pr%C3%A1tica)
+- [Aula 17 - Aula prática](#aula-17---aula-pr%C3%A1tica)
 
 ---
 
@@ -516,6 +517,14 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
 # Aula 16 - Aula prática
 
 _12-04-2019 (17:00/18h30 - G.2.07)_
+
+Aula prática de apoio à realização do 1º trabalho prático.
+
+---
+
+# Aula 17 - Aula prática
+
+_17-04-2019 (14:00/17h00 - G.2.10)_
 
 Aula prática de apoio à realização do 1º trabalho prático.
 
