@@ -13,6 +13,7 @@
 - [Aula 13 - Interfaces funcionais definidas no *package* `java.util.function`. Composição de funções](#aula-13---interfaces-funcionais-definidas-no-package-javautilfunction-composi%C3%A7%C3%A3o-de-fun%C3%A7%C3%B5es)
 - [Aula 14 - Streams Java 8 (introdução)](#aula-14---streams-java-8-introdu%C3%A7%C3%A3o)
 - [Aula 15 - Streams Java 8 - `Spliterator`](#aula-15---streams-java-8---spliterator)
+- [Aula 16 - Aula prática](#aula-16---aula-pr%C3%A1tica)
 
 ---
 
@@ -509,6 +510,14 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
   - [Commit 2](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/e9143c8a4930234a1734bda73961feee87e408c9)
 - [Interface Stream](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html)
 - [Modern Java in Action](https://www.manning.com/books/modern-java-in-action) - Capítulo 4
+
+---
+
+# Aula 16 - Aula prática
+
+_12-04-2019 (17:00/18h30 - G.2.07)_
+
+Aula prática de apoio à realização do 1º trabalho prático.
 
 ---
 
