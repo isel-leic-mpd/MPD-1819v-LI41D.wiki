@@ -15,6 +15,7 @@
 - [Aula 15 - Streams Java 8 - `Spliterator`](#aula-15---streams-java-8---spliterator)
 - [Aula 16 - Aula prática](#aula-16---aula-pr%C3%A1tica)
 - [Aula 17 - Aula prática](#aula-17---aula-pr%C3%A1tica)
+- [Aula 18 - Método `Stream.collect` e interface `Collector`](#aula-18---m%C3%A9todo-streamcollect-e-interface-collector)
 
 ---
 
@@ -527,6 +528,36 @@ Aula prática de apoio à realização do 1º trabalho prático.
 _17-04-2019 (14:00/17h00 - G.2.10)_
 
 Aula prática de apoio à realização do 1º trabalho prático.
+
+---
+
+# Aula 18 - Método `Stream.collect` e interface `Collector`
+
+_26-04-2019 (17:00/18h30 - G.2.07)_
+
+- `collect` -- _mutable reduction operation_
+- Detalhe de `<R> R collect(Supplier<R>, BiConsumer<R,? super T>, BiConsumer<R,R>)`
+- Evidenciar o facto de `collect` receber `Consumers` que retornam `void` e como tal pressupõem que actuam sobre os parâmetros recebidos.
+- Utilização de `collect` com _method handles_ `.collect( ArrayList::new, List::add, List::addAll );`
+- Método `<R,A> R collect(Collector<? super T,A,R> collector)`
+- Interface `interface Collector<T, A, R>`
+- Collectors de `java.util.stream.Collectors`: Disponibiliza um conjunto de métodos estáticos, em que cada um deles retorna um `Collector` com um determinado objetivo
+  - `toList()`;
+  - `counting()`
+  - `maxBy()`
+  - ` joining(CharSequence delimiter)`
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/1223c9531353c71e8b7966e36434230da1aecc79)
+
+- Método Collect
+  - [Overload sem `Collector`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html#collect-java.util.function.Supplier-java.util.function.BiConsumer-java.util.function.BiConsumer-)
+  - [Overload com `Collector`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html#collect-java.util.stream.Collector-)
+- [Interface `Collector`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collector.html)
+- [Classe Collectors](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collectors.html)
 
 ---
 
