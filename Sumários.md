@@ -17,6 +17,7 @@
 - [Aula 17 - Aula prática](#aula-17---aula-pr%C3%A1tica)
 - [Aula 18 - Método `Stream.collect` e interface `Collector`](#aula-18---m%C3%A9todo-streamcollect-e-interface-collector)
 - [Aula 19 - Sequencial vs Paralelo](#aula-19---sequencial-vs-paralelo)
+- [Aula 20 - Sequencial vs Paralelo (continuação)](#aula-20---sequencial-vs-paralelo-continua%C3%A7%C3%A3o)
 
 ---
 
@@ -587,6 +588,27 @@ _03-05-2019 (17:00/18h30 - G.2.07)_
 **Recursos**
 
 - [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/469dbd6f106becd8b75528c3f1256166765e0dc3)
+
+---
+
+# Aula 20 - Sequencial vs Paralelo (continuação)
+
+_08-05-2019 (14:00/17h00 - G.2.10)_
+
+- Exercício: Contabilização do número de linhas de vários ficheiro (continuação);
+  - **Versão 2**: paralelização através da criação explícita de instâncias de `Thread`
+    - API de `Thread`: `Thread(Runnable)`, `start()` e `join()`.
+    - !!! _Overhead_ na manipulação explícita de _Threads_ !!!
+    - Esquematização num diagrama de sequência que evidencia a diferença entre o modelo de chamada **síncrono** versus **assíncrono**.
+
+  - **Versão 3**: Utilização de um _Thread Pool_ (e.g. `ExecutorService`).
+    - Distinção entre _Thread_ `!=` _Task_ (processamento `!=` trabalho)
+    - API de `ExecutorService`: `Future<T> submit(Callable<T>)`; `T get()` de `Future<T>`
+
+---
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/9f03a33eb6988db17b1d8c9fab3111fbadd9e354)
 
 ---
 
