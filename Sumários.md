@@ -16,6 +16,7 @@
 - [Aula 16 - Aula prática](#aula-16---aula-pr%C3%A1tica)
 - [Aula 17 - Aula prática](#aula-17---aula-pr%C3%A1tica)
 - [Aula 18 - Método `Stream.collect` e interface `Collector`](#aula-18---m%C3%A9todo-streamcollect-e-interface-collector)
+- [Aula 19 - Sequencial vs Paralelo](#aula-19---sequencial-vs-paralelo)
 
 ---
 
@@ -558,6 +559,34 @@ _26-04-2019 (17:00/18h30 - G.2.07)_
   - [Overload com `Collector`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html#collect-java.util.stream.Collector-)
 - [Interface `Collector`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collector.html)
 - [Classe Collectors](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collectors.html)
+
+---
+
+# Aula 19 - Sequencial vs Paralelo
+
+_03-05-2019 (17:00/18h30 - G.2.07)_
+
+- Distinção entre Concorrência `!=` Paralelismo
+- Programação assíncrona `=>` objectivo: **NÃO Bloquear**
+- **Partilha de estado mutável** => sincronização (FORA do âmbito de MPD)
+- Evitar **Partilha de estado mutável**
+
+---
+
+- Exercício: contar o número de total de linhas de uma sequência de ficheiros.
+- `java.io`
+- `java.nio.Files` -- **Atenção** tem API bloqueante
+- `Files.lines(path).count()` -- bloqueante
+- Modelo de chamada síncrono
+- Exercício: Contabilização do número de linhas de vários ficheiro
+  - **Versão 0**: Execução sequencial
+  - **Versão 1**: Utilização de uma `Stream` paralela.
+
+---
+
+**Recursos**
+
+- [Código da aula](https://github.com/isel-leic-mpd/MPD-1819v-LI41D/commit/469dbd6f106becd8b75528c3f1256166765e0dc3)
 
 ---
 
