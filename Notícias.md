@@ -1,11 +1,12 @@
 Todas as notícias da turma LI41D de MPD são publicadas nesta página.
 
-- [Alteração de sala da aula de 4ª feira](#altera%C3%A7%C3%A3o-de-sala-da-aula-de-4%C2%AA-feira)
-- [Trabalho 1](#trabalho-1)
-- [Formação dos grupos e criação dos repositórios no Github](#forma%C3%A7%C3%A3o-dos-grupos-e-cria%C3%A7%C3%A3o-dos-reposit%C3%B3rios-no-github)
-- [Alteração do prazo da entrega da 1ª parte do trabalho prático](#altera%C3%A7%C3%A3o-do-prazo-da-entrega-da-1%C2%AA-parte-do-trabalho-pr%C3%A1tico)
-- [Clarificação da lógica pretendida no método `StreamUtils.merge`](#clarifica%C3%A7%C3%A3o-da-l%C3%B3gica-pretendida-no-m%C3%A9todo-streamutilsmerge)
-- [Aula de 5/06 - Prática](#aula-de-506---pr%C3%A1tica)
+- [Alteração de sala da aula de 4ª feira](#Altera%C3%A7%C3%A3o-de-sala-da-aula-de-4%C2%AA-feira)
+- [Trabalho 1](#Trabalho-1)
+- [Formação dos grupos e criação dos repositórios no Github](#Forma%C3%A7%C3%A3o-dos-grupos-e-cria%C3%A7%C3%A3o-dos-reposit%C3%B3rios-no-Github)
+- [Alteração do prazo da entrega da 1ª parte do trabalho prático](#Altera%C3%A7%C3%A3o-do-prazo-da-entrega-da-1%C2%AA-parte-do-trabalho-pr%C3%A1tico)
+- [Clarificação da lógica pretendida no método `StreamUtils.merge`](#Clarifica%C3%A7%C3%A3o-da-l%C3%B3gica-pretendida-no-m%C3%A9todo-StreamUtilsmerge)
+- [Aula de 5/06 - Prática](#Aula-de-506---Pr%C3%A1tica)
+- [Calendário de discussões](#Calend%C3%A1rio-de-discuss%C3%B5es)
 
 ---
 
@@ -63,3 +64,9 @@ Este comportamento é diferente daquele que ontem, **erradamente**, indiquei a a
 <small>_05/06/2019_</small>
 
 Informa-se que a aula de hoje, 5/06, será prática.
+
+# Calendário de discussões
+
+<small>_23/07/2019_</small>
+
+Já está disponível o [calendário para discussões](CalendárioDiscussões), bem como as regras para a realização das mesmas.
