@@ -4,7 +4,7 @@ O calendário de discussões de PI é o seguinte:
 
 |       | 24/07 | 26/07 | 29/07 |
 | ----- |:-----:|:-----:|:-----:|
-| 10h00 |       |   -   |       |
+| 10h00 |       |   -   |  G03  |
 | 11h00 |       |   -   |       |
 | 12h00 |  G04  |   -   |   x   |
 | 15h00 |   -   |  G12  |   x   |
@@ -12,7 +12,7 @@ O calendário de discussões de PI é o seguinte:
 | 17h00 |   -   |  G02  |   x   |
 | 18h00 |   -   |  G08  |   x   |
 | 19h00 |   -   |  G01  |   x   |
-| 20h00 |   -   |       |   x   |
+| 20h00 |   -   |  G06  |   x   |
 | 21h00 |   -   |       |   x   |
 
 Legenda: - Horário indisponível
